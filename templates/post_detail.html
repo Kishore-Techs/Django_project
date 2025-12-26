@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        {% if object.image %}
+            <img src="{{ object.image.url }}" class="img-fluid rounded mb-3">
+        {% endif %}
+        <h2 class="mb-3">{{ object.title }}</h2>
+
+        <p class="text-muted small">Posted on {{ object.created_at }}</p>
+
+        <p class="lead">{{ object.content }}</p>
+
+        {% if object.category %}
+            <span class="badge bg-primary">{{ object.category.name }}</span>
+        {% endif %}
+
+        {% for tag in object.tags.all %}
+            <span class="badge bg-secondary">{{ tag.name }}</span>
+        {% endfor %}
+
+        <hr>
+
+        <div class="d-flex gap-2">
+            {% if user.is_authenticated %}
+            <a href="{% url 'post_edit' object.pk %}" class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="{% url 'post_delete' object.pk %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">
+                Back
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% include "comments.html" %}
+{% endblock %}

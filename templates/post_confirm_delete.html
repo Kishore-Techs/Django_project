@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Delete Post</title></head>
+<body>
+{% if user.is_authenticated %}
+    Welcome, {{ user.username }} |
+    <a href="{% url 'logout' %}">Logout</a>
+{% else %}
+    <a href="{% url 'login' %}">Login</a> |
+    <a href="{% url 'register' %}">Register</a>
+{% endif %}
+<h2>Are you sure you want to delete "{{ object.title }}"?</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm</button>
+</form>
+</body>
+</html>
